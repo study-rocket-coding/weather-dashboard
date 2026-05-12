@@ -24,9 +24,9 @@ function Forecast({ forecasts }: ForecastProps) {
             return (
               <li
                 key={day.date}
-                className="flex items-center justify-between py-5 px-4 group hover:bg-slate-50/80 transition-colors rounded-2xl"
+                className="flex items-center content-center gap-2 py-5 px-3 sm:px-4 group hover:bg-slate-50/80 transition-colors rounded-2xl"
               >
-                <div className="flex flex-col gap-1 w-28">
+                <div className="flex flex-col gap-1 min-w-26 sm:w-28">
                   <time
                     dateTime={day.date}
                     className="text-xl font-black text-slate-900 leading-none tabular-nums"
@@ -37,36 +37,41 @@ function Forecast({ forecasts }: ForecastProps) {
                     {getWeekday(day.date)}
                   </span>
                 </div>
-                <div className="flex items-center gap-4 flex-1 justify-center md:justify-start">
-                  <img
-                    src={day.weatherCode.image}
-                    alt={day.weatherCode.description}
-                    className="w-20 h-20 md:w-24 md:h-24 drop-shadow-md bg-transparent will-change-transform block translate-z-0 backface-hidden"
-                  />
-                  <span className="hidden lg:block text-slate-500 font-medium text-lg">
-                    {day.weatherCode.description}
-                  </span>
-                </div>
 
-                <div className="hidden min-[376px]:flex items-center gap-3 w-28 justify-end tabular-nums">
-                  <span className="text-xl font-black text-slate-900">
-                    {Math.round(day.maxTemp)}°
-                  </span>
-                  <div className="h-4 w-px bg-slate-200"></div>
-                  <span className="text-lg font-bold text-slate-400">
-                    {Math.round(day.minTemp)}°C
-                  </span>
-                </div>
+                <div className="flex flex-col sm:flex-row items-start sm:items-center gap-1 flex-1">
+                  <div className="flex items-center gap-3 sm:gap-4 flex-1 justify-center sm:justify-start">
+                    <img
+                      src={day.weatherCode.image}
+                      alt={day.weatherCode.description}
+                      className="w-12 h-12 md:w-24 md:h-24 drop-shadow-md bg-transparent will-change-transform block translate-z-0 backface-hidden"
+                    />
+                    <span className="flex-1 text-slate-500 font-semibold text-base sm:text-lg">
+                      {day.weatherCode.description}
+                    </span>
+                  </div>
 
-                <div className="hidden min-[576px]:flex items-center gap-1 min-w-24 justify-end">
-                  <img
-                    src={weatherIcons["umbrella"].src}
-                    alt="Precipitation probability"
-                    className="w-7 h-7"
-                  />
-                  <span className="text-lg font-bold text-slate-500 tabular-nums">
-                    {day.precipitationProbability}%
-                  </span>
+                  <div className="flex flex-col min-[425px]:flex-row items-start min-[425px]:items-center gap-3 ml-15 sm:ml-0">
+                    <div className="flex items-center gap-2 sm:gap-3 max-w-28 sm:w-28 justify-start sm:justify-end tabular-nums">
+                      <span className="text-base sm:text-lg font-bold text-slate-400">
+                        {Math.round(day.minTemp)}°
+                      </span>
+                      <div className="h-4 w-px bg-slate-200"></div>
+                      <span className="text-base sm:text-xl font-black text-slate-900">
+                        {Math.round(day.maxTemp)}°C
+                      </span>
+                    </div>
+
+                    <div className="flex items-center gap-1 max-w-24 sm:w-24 justify-end">
+                      <img
+                        src={weatherIcons["umbrella"].src}
+                        alt="Precipitation probability"
+                        className="w-7 h-7"
+                      />
+                      <span className="text-base sm:text-lg font-bold text-slate-500 tabular-nums">
+                        {day.precipitationProbability}%
+                      </span>
+                    </div>
+                  </div>
                 </div>
               </li>
             );
