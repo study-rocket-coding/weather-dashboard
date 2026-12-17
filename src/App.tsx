@@ -1,9 +1,9 @@
-import WeatherDashboard from "@/pages/WeatherDashboard";
+import Router from "@/router";
 
 function App() {
   return (
     <>
-      <WeatherDashboard />
+      <Router />
     </>
   );
 }
