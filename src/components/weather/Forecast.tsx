@@ -26,7 +26,7 @@ function Forecast({ forecasts }: ForecastProps) {
                 key={day.date}
                 className="flex items-start sm:items-center gap-2 py-5 px-3 sm:px-4 group hover:bg-slate-50/80 transition-colors rounded-2xl"
               >
-                <div className="flex flex-col gap-1 min-w-26 sm:w-28">
+                <div className="flex flex-col gap-1 min-w-26 sm:w-28 pt-2 sm:pt-0">
                   <time
                     dateTime={day.date}
                     className="text-xl font-black text-slate-900 leading-none tabular-nums"
