@@ -19,7 +19,7 @@ function ForecastSkeleton() {
           {skeletonItems.map((itemKey) => (
             <li
               key={itemKey}
-              className="flex items-center content-center gap-2 py-5 px-3 sm:px-4 rounded-2xl"
+              className="flex items-start sm:items-center gap-2 py-5 px-3 sm:px-4 rounded-2xl"
             >
               <div className="flex flex-col gap-1 w-24 sm:w-28 flex-shrink-0">
                 <div className="h-5 w-16 shimmer-base animate-shimmer rounded-lg"></div>
