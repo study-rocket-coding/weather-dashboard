@@ -1,8 +1,10 @@
 # Weather Dashboard 🌦️
 
-一個基於 React 19 與 Tailwind CSS v4 打造的現代化天氣儀表板。提供全球城市即時天氣資訊與七天預報，具備專業的載入視覺效果與極致的行動端體驗。
+一個基於 React 19、TypeScript 與 Tailwind CSS v4 打造的現代化天氣儀表板。提供全球城市即時天氣資訊與七天預報，具備專業的載入視覺效果與極致的行動端體驗。
 
 ![React](https://img.shields.io/badge/React-19-blue?logo=react)
+![TypeScript](https://img.shields.io/badge/TypeScript-6-3178C6?logo=typescript)
+![React Router](https://img.shields.io/badge/React_Router-v7-CA4245?logo=reactrouter)
 ![TailwindCSS](https://img.shields.io/badge/TailwindCSS-v4-38B2AC?logo=tailwind-css)
 ![Vite](https://img.shields.io/badge/Vite-v8-646CFF?logo=vite)
 ![Prettier](https://img.shields.io/badge/Prettier-enabled-F7B93E?logo=prettier)
@@ -21,6 +23,9 @@
 ## 🛠️ 技術棧
 
 - **Frontend**: React 19 (Hooks, 函式元件)
+- **Language**: TypeScript（路徑別名 `@/` 指向 `src/`）
+- **Routing**: React Router v7
+- **Testing**: Vitest + React Testing Library (jsdom)（測試環境已建立，尚無測試案例）
 - **Styling**: Tailwind CSS v4 (採用最新的 @theme 變數與動畫實作)
 - **Icons**: [Bas Milius - Meteocons](https://bas.dev/work/meteocons) (專業氣象圖示系統)
 - **API**: Open-Meteo (免費，無需 API Key)
@@ -29,8 +34,8 @@
 ## 🚀 快速開始
 
 ### 環境需求
-- Node.js (建議 v18 以上)
-- npm 或 yarn
+- Node.js v24（版本以 `.nvmrc` 為準）
+- npm
 
 ### 安裝步驟
 1. 複製此專案：
@@ -44,10 +49,6 @@
 3. 啟動開發伺服器：
    ```bash
    npm run dev
-   ```
-4. 建立生產環境版本：
-   ```bash
-   npm run build
    ```
 
 ### 常用指令
@@ -65,17 +66,32 @@
 - **`preparing`**：部署預備分支，此分支的任何變更將自動觸發 GitHub Pages 部署。
 - **`feature-*`**：功能開發分支。
 - **`fix-*`**：錯誤修復分支。
+- **`refactor-*`**：重構分支（不改變功能行為）。
+- **`chore-*`**：工具與設定調整（如依賴、格式化、建置設定）。
+- **`docs-*`**：文件更新分支。
+- **`test-*`**：測試相關分支。
 
 ## 📁 專案結構
 
 ```text
+.github/workflows/    # CI/CD（部署至 GitHub Pages）
+public/               # 靜態資源（favicon、og-image）
 src/
 ├── assets/           # 靜態資源（SVG 氣象圖示）
-├── components/       # UI 元件（Header, Footer, CitySearch, etc.）
-│   └── skeletons/    # 載入狀態元件（Shimmer 骨架屏）
-├── constants/        # 常數定義（氣象代碼映射、圖片路徑）
-├── pages/            # 頁面級元件（WeatherDashboard 主頁面）
-├── App.jsx           # 應用程式入口與狀態管理
+├── components/       # UI 元件
+│   ├── common/       # 共用元件
+│   ├── layout/       # 版面元件（Header、Footer）
+│   ├── weather/      # 天氣功能元件
+│   └── skeletons/    # 載入狀態（Shimmer 骨架屏）
+├── constants/        # 常數定義（天氣代碼對照表、預設地點等）
+├── hooks/            # 自訂 Hook（天氣資料請求與狀態管理）
+├── tests/            # 測試環境設定（尚無測試案例）
+├── types/            # TypeScript 型別定義
+├── utils/            # 工具函式
+├── views/            # 頁面級元件
+├── App.tsx           # 根元件
+├── main.tsx          # 應用程式進入點
+├── router.tsx        # 路由設定
 └── index.css         # 全域樣式與 Tailwind v4 設定
 ```
 
